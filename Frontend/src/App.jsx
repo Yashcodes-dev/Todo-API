@@ -10,7 +10,8 @@ import { useEffect } from "react";
 import UpdateTodoForm from "./components/UpdateTodoForm";
 
 const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1/todos";
+  import.meta.env.VITE_API_URL ||
+  "https://todo-api-backend-j6cu.onrender.com/api/v1/todos";
 
 const App = () => {
   const [showFilter, setShowFilter] = useState(false);
