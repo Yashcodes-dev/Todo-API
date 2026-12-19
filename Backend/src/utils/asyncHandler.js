@@ -4,11 +4,10 @@ const asyncHandler = (fn) =>  async (req, res, next) => {
             await fn(req, res, next)
         } 
         catch (error) {
-            return 
-            res.status(error.code || 500)
+            return res.status(error.statusCode || 500)
             .json({
                 success: false,
-                message: "error occured"
+                message: error.message || "Internal server error"
             })
         }
 }

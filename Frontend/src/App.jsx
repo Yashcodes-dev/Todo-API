@@ -9,6 +9,9 @@ import axios from "axios";
 import { useEffect } from "react";
 import UpdateTodoForm from "./components/UpdateTodoForm";
 
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1/todos";
+
 const App = () => {
   const [showFilter, setShowFilter] = useState(false);
 
@@ -37,18 +40,13 @@ const App = () => {
   });
 
   const addTodo = async (todo) => {
-    const addedTodo = await axios.post(
-      "http://localhost:8000/api/v1/todos",
-      todo,
-    );
+    const addedTodo = await axios.post(API_URL, todo);
     setTodos((prev) => [...prev, addedTodo.data.data]);
     setShowForm(false);
   };
 
   const deleteTodo = async (id) => {
-    const deletedTodo = await axios.delete(
-      `http://localhost:8000/api/v1/todos/${id}`,
-    );
+    const deletedTodo = await axios.delete(`${API_URL}/${id}`);
 
     //     console.log("ID received:", id);
 
@@ -60,10 +58,9 @@ const App = () => {
     const currentTodo = todos.find((todo) => todo._id === _id);
     const newCompleteStatus = !currentTodo.completed;
 
-    const toggledTodo = await axios.patch(
-      `http://localhost:8000/api/v1/todos/${_id}`,
-      { completed: newCompleteStatus },
-    );
+    const toggledTodo = await axios.patch(`${API_URL}/${_id}`, {
+      completed: newCompleteStatus,
+    });
 
     setTodos((prev) => {
       return prev.map((todo) => {
@@ -87,10 +84,10 @@ const App = () => {
   const handleUpdateTodo = async (updatedTodo) => {
   const { id, title, description } = updatedTodo;
 
-  const response = await axios.patch(
-    `http://localhost:8000/api/v1/todos/${id}`,
-    { title, description }
-  );
+  const response = await axios.patch(`${API_URL}/${id}`, {
+    title,
+    description,
+  });
 
   setTodos((prev) => {
       return prev.map((todo) => {
@@ -110,7 +107,7 @@ const App = () => {
   //Get todos
   useEffect(() => {
     axios
-      .get("http://localhost:8000/api/v1/todos")
+      .get(API_URL)
       .then((response) => {
         setTodos(response.data.data);
       })
@@ -208,7 +205,7 @@ const App = () => {
         {showForm && (
           <TodoForm onAddTodo={addTodo} onClose={() => setShowForm(false)} />
         )}
-
+        
         {updateShowForm && (
           <UpdateTodoForm
             todo={selectedTodo}

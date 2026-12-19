@@ -1,15 +1,13 @@
+import "dotenv/config"
 import {app} from "./app.js"
-import dotenv from "dotenv"
 import { ConnectDB } from "./db/index.js"
 
-dotenv.config({
-    path: "./.env"
-})
+const PORT = process.env.PORT || 8000
 
 ConnectDB()
     .then(() => {
-        app.listen(process.env.PORT, () => {
-            console.log(`Server is running on port: localhost/${process.env.PORT}`)
+        app.listen(PORT, () => {
+            console.log(`Server is running on http://localhost:${PORT}`)
         })
     })
     .catch((error) => {

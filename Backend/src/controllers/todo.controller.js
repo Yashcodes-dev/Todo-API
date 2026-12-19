@@ -14,7 +14,7 @@ const addTodo = asyncHandler(async (req, res, next) => {
   await todo.save();
 
   return res
-    .status(201)
+    .status(200)
     .json(new ApiResponse(200, todo, "Todo created Successfully"));
 });
 

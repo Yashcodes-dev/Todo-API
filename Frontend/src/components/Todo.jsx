@@ -2,6 +2,16 @@ import { Pencil, Trash2 } from "lucide-react";
 
 const Todo = ({ todo, onDeleteTodo, onToggleTodo, setShowForm, onUpdateTodoForm, onHandleUpdateTodoForm }) => {
 
+  const formatDate = (isoString) => {
+  if (!isoString) return "";
+  
+  return new Date(isoString).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+};
+
   return (
 
     <div className="flex items-start justify-between gap-4 rounded-xl py-4 pl-3 shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
@@ -30,13 +40,13 @@ const Todo = ({ todo, onDeleteTodo, onToggleTodo, setShowForm, onUpdateTodoForm,
           </p>
 
           <p className="mt-2 text-xs text-gray-400">
-            Created: 03 Oct 2026 · Updated: 03 Oct 2026
+            {formatDate(todo.createdAt)} 
           </p>
         </div>
       </div>
 
       {/* Right side */}
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 flex-col-reverse items-center gap-2 min-[674px]:flex-row">
         <button 
         onClick={() =>{
           onHandleUpdateTodoForm(todo)
